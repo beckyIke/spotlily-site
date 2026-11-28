@@ -64,7 +64,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offse
 @keyframes lift{0%,100%{filter:brightness(1.08) saturate(1.1)}50%{filter:brightness(.82) saturate(.9)}}
 @keyframes fadein{to{opacity:.3}}
 @keyframes halo-in{to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.on,.bloom,.lamp{animation:none!important;opacity:1;filter:none}.lamp.a{transform:rotate(-20deg)}.lamp.b{transform:rotate(20deg)}.halo{opacity:.8}.shadow{opacity:.3}}
+/* bloom on load, then petals sway and beams shift warm colours */
+.pop{transform-box:fill-box;transform-origin:50% 100%;animation:pop .95s cubic-bezier(.2,.8,.3,1.25) calc(1s + var(--i)*.07s) both}
+.pop.core{transform-origin:50% 50%}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway var(--d,3.6s) ease-in-out calc(2.4s + var(--i)*.12s) infinite}
+.gel.a{animation:gel 9s ease-in-out infinite}
+.gel.b{animation:gel 9s ease-in-out -4.5s infinite}
+@keyframes pop{0%{transform:scale(.12) rotate(-38deg);opacity:0}65%{opacity:1;transform:scale(1.06) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes sway{0%,100%{transform:rotate(0)}25%{transform:rotate(3deg)}75%{transform:rotate(-3deg)}}
+@keyframes gel{0%,100%{stop-color:#fff4ee}33%{stop-color:#ffd9a0}66%{stop-color:#ffc0ac}}
+@media(prefers-reduced-motion:reduce){.pop,.sway,.gel{animation:none!important;opacity:1;transform:none}.on,.bloom,.lamp{animation:none!important;opacity:1;filter:none}.lamp.a{transform:rotate(-20deg)}.lamp.b{transform:rotate(20deg)}.halo{opacity:.8}.shadow{opacity:.3}}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent}
 .btn.p{background:#ffa77a;color:#2a1206}
